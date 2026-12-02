@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Paused — SyncFocus</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="blocked-body">
+  <main class="blocked-shell">
+    <section class="blocked-card card card-pastel-lavender">
+      <img id="blockedAnimal" src="../assets/animals/deer-gardening.svg" alt="Calm animal companion" class="blocked-animal">
+      <span id="reasonBadge" class="badge badge-lavender">Focus Shield Active</span>
+      <h1 id="blockedTitle">Take a mindful breath</h1>
+      <p id="blockedMessage" class="subtitle">This website is currently paused so you can stay aligned with your goals.</p>
+
+      <div class="blocked-domain-box">
+        <span class="label">Blocked domain</span>
+        <strong id="blockedDomain">—</strong>
+      </div>
+
+      <div id="timerStatusBox" class="blocked-timer hidden">
+        <span>Focus session remaining:</span>
+        <strong id="timerRemaining">25:00</strong>
+      </div>
+
+      <div class="blocked-actions">
+        <button id="goBackBtn" type="button" class="btn btn-ghost">Go Back</button>
+        <button id="openDashboardBtn" type="button" class="btn btn-primary">Open SyncFocus Dashboard</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

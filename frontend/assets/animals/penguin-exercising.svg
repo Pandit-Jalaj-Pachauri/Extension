@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <rect width="220" height="200" rx="28" fill="#E4F1FE"/>
+  <circle cx="110" cy="102" r="70" fill="#FFF7D6"/>
+  <!-- Penguin Body -->
+  <ellipse cx="110" cy="114" rx="42" ry="52" fill="#4E5D78" stroke="#364156" stroke-width="3"/>
+  <ellipse cx="110" cy="122" rx="28" ry="38" fill="#FFFFFF"/>
+  <!-- Headband -->
+  <path d="M74 84 Q110 74 146 84" stroke="#7CCFB3" stroke-width="8" stroke-linecap="round"/>
+  <!-- Eyes & Beak -->
+  <circle cx="94" cy="96" r="4" fill="#2A3242"/>
+  <circle cx="126" cy="96" r="4" fill="#2A3242"/>
+  <polygon points="102,104 118,104 110,114" fill="#F9B872" stroke="#D98B45" stroke-width="2"/>
+  <!-- Wings holding pastel dumbbells -->
+  <ellipse cx="62" cy="112" rx="10" ry="22" transform="rotate(28 62 112)" fill="#4E5D78"/>
+  <ellipse cx="158" cy="112" rx="10" ry="22" transform="rotate(-28 158 112)" fill="#4E5D78"/>
+  <rect x="38" y="96" width="24" height="6" rx="3" fill="#8C7AE6"/>
+  <circle cx="38" cy="99" r="7" fill="#B8A9F5"/>
+  <circle cx="62" cy="99" r="7" fill="#B8A9F5"/>
+  <rect x="158" y="96" width="24" height="6" rx="3" fill="#8C7AE6"/>
+  <circle cx="158" cy="99" r="7" fill="#B8A9F5"/>
+  <circle cx="182" cy="99" r="7" fill="#B8A9F5"/>
+  <!-- Feet -->
+  <ellipse cx="92" cy="166" rx="12" ry="6" fill="#F9B872"/>
+  <ellipse cx="128" cy="166" rx="12" ry="6" fill="#F9B872"/>
+</svg>

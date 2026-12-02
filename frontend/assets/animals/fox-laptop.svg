@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <rect width="220" height="200" rx="28" fill="#FFF3EC"/>
+  <circle cx="110" cy="100" r="72" fill="#FFF7D6"/>
+  <!-- Fox Ears -->
+  <polygon points="70,74 62,32 96,56" fill="#F4936B" stroke="#5C443B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="72,66 68,43 88,58" fill="#FFE4D6"/>
+  <polygon points="150,74 158,32 124,56" fill="#F4936B" stroke="#5C443B" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="148,66 152,43 132,58" fill="#FFE4D6"/>
+  <!-- Fox Body -->
+  <ellipse cx="110" cy="138" rx="38" ry="26" fill="#F4936B" stroke="#5C443B" stroke-width="3"/>
+  <!-- Fox Head -->
+  <ellipse cx="110" cy="88" rx="44" ry="34" fill="#F4936B" stroke="#5C443B" stroke-width="3"/>
+  <path d="M68 92 Q110 126 152 92 Q132 120 110 120 Q88 120 68 92 Z" fill="#FFFDF7"/>
+  <!-- Eyes & Nose -->
+  <circle cx="92" cy="84" r="4" fill="#42312B"/>
+  <circle cx="128" cy="84" r="4" fill="#42312B"/>
+  <circle cx="110" cy="98" r="4.5" fill="#42312B"/>
+  <circle cx="80" cy="94" r="5" fill="#FFB8A8"/>
+  <circle cx="140" cy="94" r="5" fill="#FFB8A8"/>
+  <!-- Laptop -->
+  <rect x="66" y="122" width="88" height="44" rx="8" fill="#CFE7FA" stroke="#5B7894" stroke-width="3"/>
+  <circle cx="110" cy="144" r="6" fill="#FFFFFF"/>
+  <rect x="52" y="164" width="116" height="8" rx="4" fill="#9BB9D4"/>
+</svg>
