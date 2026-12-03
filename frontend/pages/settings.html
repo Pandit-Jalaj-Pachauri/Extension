@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — SyncFocus</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div class="settings-shell">
+    <header class="settings-header">
+      <div class="settings-title-wrap">
+        <img id="headerAnimal" src="../assets/animals/deer-gardening.svg" alt="Animal companion">
+        <div>
+          <h1>SyncFocus Settings</h1>
+          <p class="subtitle">Customize goals, website rules, limits, notifications, theme, and privacy.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="../dashboard/dashboard.html" class="btn btn-ghost">Back to Dashboard</a>
+        <button id="syncNowBtn" type="button" class="btn btn-mint">Sync Now</button>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner banner-success hidden" style="margin-bottom:16px;"></div>
+
+    <div class="settings-grid">
+      <!-- Focus & Goal Settings -->
+      <section class="card card-pastel-mint">
+        <h2>Focus & Productivity Goals</h2>
+        <form id="preferencesForm" class="stack-form">
+          <div class="field">
+            <label for="dailyFocusGoalMinutes">Daily Focus Goal (minutes)</label>
+            <input id="dailyFocusGoalMinutes" type="number" min="15" max="720" class="input" value="90">
+          </div>
+          <div class="field">
+            <label for="preferredFocusMinutes">Preferred Focus Duration (minutes)</label>
+            <input id="preferredFocusMinutes" type="number" min="5" max="180" class="input" value="25">
+          </div>
+          <div class="field">
+            <label for="preferredBreakMinutes">Preferred Break Duration (minutes)</label>
+            <input id="preferredBreakMinutes" type="number" min="1" max="60" class="input" value="5">
+          </div>
+          <div class="field">
+            <label for="idleThresholdSeconds">Idle Detection Threshold (seconds)</label>
+            <input id="idleThresholdSeconds" type="number" min="15" max="600" class="input" value="60">
+          </div>
+          <div class="field">
+            <label for="themeSelect">Pastel Theme</label>
+            <select id="themeSelect" class="select">
+              <option value="cream-pastel">Cream Pastel</option>
+              <option value="lavender-dream">Lavender Dream</option>
+              <option value="mint-breeze">Mint Breeze</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="animalSelect">Favorite Animal Companion</label>
+            <select id="animalSelect" class="select">
+              <option value="panda">Panda</option>
+              <option value="fox">Fox</option>
+              <option value="rabbit">Rabbit</option>
+              <option value="bear">Bear</option>
+              <option value="cat">Cat</option>
+              <option value="penguin">Penguin</option>
+              <option value="owl">Owl</option>
+              <option value="deer">Deer</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Preferences</button>
+        </form>
+      </section>
+
+      <!-- Notifications & Blocker Toggles -->
+      <section class="card card-pastel-lavender">
+        <h2>Notifications & Companion Mode</h2>
+        <div class="toggle-row">
+          <span>Enable Website Blocker</span>
+          <input id="blockerEnabled" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Auto-block Distractions During Focus</span>
+          <input id="autoBlockDuringFocus" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Animal Gamification & Badges</span>
+          <input id="gamificationEnabled" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Focus Session Complete Notification</span>
+          <input id="notifFocusComplete" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Daily Limit Warning Notification</span>
+          <input id="notifLimitWarning" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Daily Limit Reached Notification</span>
+          <input id="notifLimitReached" type="checkbox" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Daily Summary Reminder</span>
+          <input id="notifDailySummary" type="checkbox">
+        </div>
+        <button id="saveTogglesBtn" type="button" class="btn btn-primary" style="margin-top:14px;">Save Notification & Blocker Settings</button>
+      </section>
+
+      <!-- Website Categories & Blocker -->
+      <section class="card">
+        <h2>Website Categories & Blocker</h2>
+        <form id="categoryForm" class="inline-form">
+          <input id="catDomain" type="text" class="input" placeholder="e.g. youtube.com" required>
+          <select id="catType" class="select">
+            <option value="productive">Productive</option>
+            <option value="neutral">Neutral</option>
+            <option value="distracting">Distracting</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </form>
+        <div style="display:flex; gap:14px; margin-bottom:12px; font-size:13px;">
+          <label><input id="catAlwaysBlock" type="checkbox"> Always block</label>
+          <label><input id="catFocusBlock" type="checkbox" checked> Block during focus</label>
+        </div>
+        <div id="categoryList" class="list-table"></div>
+      </section>
+
+      <!-- Daily Website Limits -->
+      <section class="card card-pastel-yellow">
+        <h2>Daily Website Usage Limits</h2>
+        <form id="limitForm" class="inline-form">
+          <input id="limitDomain" type="text" class="input" placeholder="e.g. instagram.com" required>
+          <input id="limitMinutes" type="number" min="1" max="1440" class="input" value="30" style="width:92px;">
+          <button type="submit" class="btn btn-primary btn-sm">Add Limit</button>
+        </form>
+        <div style="margin-bottom:12px; font-size:13px;">
+          <label><input id="limitBlockOnExceed" type="checkbox" checked> Block website once daily limit is reached</label>
+        </div>
+        <div id="limitsList" class="list-table"></div>
+      </section>
+
+      <!-- Account & Server Connection -->
+      <section class="card card-pastel-blue">
+        <h2>Account & Backend Connection</h2>
+        <p id="accountSummary" class="subtitle" style="margin-bottom:14px;">Checking account...</p>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="apiBaseUrlInput">Backend API URL</label>
+          <div style="display:flex; gap:8px;">
+            <input id="apiBaseUrlInput" type="url" class="input" placeholder="http://localhost:5000/api">
+            <button id="saveApiUrlBtn" type="button" class="btn btn-ghost btn-sm">Save URL</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="loginLink" href="login.html" class="btn btn-primary btn-sm hidden">Sign In</a>
+          <a id="registerLink" href="register.html" class="btn btn-ghost btn-sm hidden">Create Account</a>
+          <button id="logoutBtn" type="button" class="btn btn-peach btn-sm hidden">Sign Out</button>
+        </div>
+      </section>
+
+      <!-- Privacy, Data Export & Deletion -->
+      <section class="card danger-zone">
+        <h2>Privacy & Your Data</h2>
+        <ul class="privacy-list">
+          <li>SyncFocus tracks only domain names (e.g. <code>github.com</code>), active duration, visit count, and hour of day.</li>
+          <li>Full page URLs, search queries, passwords, form inputs, and page text are never collected.</li>
+          <li>Data is isolated to your account and synced only to your configured SyncFocus backend.</li>
+        </ul>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button id="exportDataBtn" type="button" class="btn btn-mint btn-sm">Export My Data (JSON)</button>
+          <button id="deleteAccountBtn" type="button" class="btn btn-peach btn-sm">Delete Account & All Data</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

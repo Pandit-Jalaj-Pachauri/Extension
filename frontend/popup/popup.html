@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncFocus</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../assets/icons/icon-48.png" alt="SyncFocus logo" class="brand-logo">
+        <div>
+          <span class="brand-name">SyncFocus</span>
+          <span id="activeDomainPill" class="domain-pill">Ready</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openDashboardBtn" type="button" class="btn btn-primary btn-sm">Dashboard</button>
+        <button id="openSettingsBtn" type="button" class="btn btn-ghost btn-sm" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <div id="authNotice" class="banner banner-warning hidden">
+      <span id="authNoticeText">Sign in to sync scores & history.</span>
+      <button id="signInBtn" type="button" class="btn btn-primary btn-sm">Sign In</button>
+    </div>
+
+    <!-- Companion + Productivity Score -->
+    <section class="card card-pastel-lavender score-hero">
+      <img id="popupAnimal" src="../assets/animals/panda-studying.svg" alt="Focus companion" class="popup-animal">
+      <div class="score-info">
+        <span class="mini-label">Today's Productivity Score</span>
+        <div class="score-row">
+          <strong id="scoreValue" class="score-number">--</strong>
+          <span id="scoreTag" class="badge badge-lavender">Checking</span>
+        </div>
+        <p id="scoreSubtext" class="mini-subtext">Tracking active tabs automatically</p>
+      </div>
+    </section>
+
+    <!-- Focus Timer -->
+    <section class="card card-pastel-mint timer-card">
+      <div class="section-top">
+        <span class="section-title">Focus Timer</span>
+        <span id="timerStatusBadge" class="badge badge-neutral">Idle</span>
+      </div>
+      <div id="timerDisplay" class="timer-clock">25:00</div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn active" data-mins="15">15m</button>
+        <button type="button" class="preset-btn" data-mins="25">25m</button>
+        <button type="button" class="preset-btn" data-mins="45">45m</button>
+        <button type="button" class="preset-btn" data-mins="60">60m</button>
+        <input id="customMins" type="number" min="1" max="240" class="custom-mins" placeholder="Min">
+      </div>
+      <div class="timer-controls">
+        <button id="startTimerBtn" type="button" class="btn btn-primary btn-sm">Start</button>
+        <button id="pauseTimerBtn" type="button" class="btn btn-ghost btn-sm hidden">Pause</button>
+        <button id="resumeTimerBtn" type="button" class="btn btn-mint btn-sm hidden">Resume</button>
+        <button id="stopTimerBtn" type="button" class="btn btn-peach btn-sm hidden">Stop</button>
+        <button id="resetTimerBtn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+      </div>
+    </section>
+
+    <!-- Today's Browsing Summary -->
+    <section class="card summary-card">
+      <div class="section-top">
+        <span class="section-title">Today's Browsing</span>
+        <span id="totalTimeText" class="mini-subtext">0m total</span>
+      </div>
+      <div class="stats-3">
+        <div class="stat-pill productive">
+          <span class="mini-label">Productive</span>
+          <strong id="prodTimeText">0m</strong>
+        </div>
+        <div class="stat-pill distracting">
+          <span class="mini-label">Distracting</span>
+          <strong id="distTimeText">0m</strong>
+        </div>
+        <div class="stat-pill neutral">
+          <span class="mini-label">Neutral</span>
+          <strong id="neutTimeText">0m</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blocker Status -->
+    <section class="card blocker-mini">
+      <div>
+        <div class="section-title">Website Blocker</div>
+        <div id="blockerStatusText" class="mini-subtext">0 sites configured</div>
+      </div>
+      <label class="switch-label">
+        <input id="blockerToggle" type="checkbox">
+        <span id="blockerToggleLabel" class="badge badge-mint">On</span>
+      </label>
+    </section>
+
+    <!-- Daily Limit Progress -->
+    <section class="card limits-mini">
+      <div class="section-top">
+        <span class="section-title">Daily Limits</span>
+        <span id="syncStatusText" class="mini-subtext">Synced</span>
+      </div>
+      <div id="popupLimitsList" class="popup-limits-list">
+        <span class="mini-subtext">No limits set yet. Add them in Dashboard or Settings.</span>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — SyncFocus</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card card">
+      <div class="auth-hero">
+        <img id="previewAnimalImg" src="../assets/animals/panda-studying.svg" alt="Animal companion" class="auth-animal">
+        <div>
+          <span class="badge badge-productive">Animal Companion World</span>
+          <h1>Join SyncFocus</h1>
+          <p class="subtitle">Build mindful browsing habits and grow alongside your focus companion.</p>
+        </div>
+      </div>
+
+      <div id="authAlert" class="banner banner-error hidden" role="alert"></div>
+
+      <form id="registerForm" class="stack-form">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input id="name" type="text" class="input" placeholder="Alex" minlength="2" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" class="input" placeholder="alex@example.com" required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="password">Password (min 6 characters)</label>
+          <input id="password" type="password" class="input" placeholder="Create a secure password" minlength="6" required autocomplete="new-password">
+        </div>
+
+        <div class="field">
+          <label for="avatarAnimal">Choose your starter companion</label>
+          <select id="avatarAnimal" class="select">
+            <option value="panda">Panda (Studying)</option>
+            <option value="fox">Fox (Laptop Deep Work)</option>
+            <option value="rabbit">Rabbit (Reading)</option>
+            <option value="owl">Owl (Analytics Guide)</option>
+            <option value="cat">Cat (Milestone Celebrator)</option>
+            <option value="bear">Bear (Rest & Recovery)</option>
+            <option value="penguin">Penguin (Energy & Momentum)</option>
+            <option value="deer">Deer (Calm Garden)</option>
+          </select>
+        </div>
+
+        <details class="server-config">
+          <summary>Backend server URL</summary>
+          <div class="field" style="margin-top: 8px;">
+            <label for="apiUrl">API Base URL</label>
+            <input id="apiUrl" type="url" class="input" placeholder="http://localhost:5000/api">
+          </div>
+        </details>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Already have an account?</span>
+        <a href="login.html">Sign in instead</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="auth-page.js"></script>
+</body>
+</html>

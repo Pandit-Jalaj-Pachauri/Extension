@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncFocus Dashboard</title>
+  <link rel="stylesheet" href="../styles/theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/icons/icon-48.png" alt="SyncFocus" class="sidebar-logo">
+        <div>
+          <strong>SyncFocus</strong>
+          <span class="sidebar-sub">Animal Focus World</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="analytics">Analytics</button>
+        <button type="button" class="nav-btn" data-view="adaptive">Adaptive Focus</button>
+        <button type="button" class="nav-btn" data-view="weekly">Weekly Report</button>
+        <button type="button" class="nav-btn" data-view="blocker">Blocker & Limits</button>
+        <button type="button" class="nav-btn" data-view="animals">Animal World</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="companionMiniCard" class="companion-mini">
+          <img id="sidebarAnimal" src="../assets/animals/panda-studying.svg" alt="Companion">
+          <div>
+            <strong id="sidebarUserName">Guest Mode</strong>
+            <span id="sidebarStage" class="subtitle" style="font-size:12px;">Not signed in</span>
+          </div>
+        </div>
+        <div class="sidebar-links">
+          <a href="../pages/settings.html" class="btn btn-ghost btn-sm">Settings</a>
+          <button id="syncAllBtn" type="button" class="btn btn-mint btn-sm">Sync</button>
+          <a id="sidebarAuthBtn" href="../pages/login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle" class="subtitle">Real-time productivity intelligence from your browsing & focus sessions</p>
+        </div>
+        <div class="topbar-status">
+          <span id="syncBadge" class="badge badge-neutral">Checking sync...</span>
+          <span id="pendingQueueBadge" class="badge badge-yellow hidden">0 queued</span>
+        </div>
+      </header>
+
+      <div id="globalAlert" class="banner banner-warning hidden" style="margin-bottom:16px;">
+        <span id="globalAlertText"></span>
+        <a id="globalAlertAction" href="../pages/login.html" class="btn btn-primary btn-sm hidden">Sign In</a>
+      </div>
+
+      <!-- VIEW: OVERVIEW -->
+      <section id="view-overview" class="view-section">
+        <div class="hero-grid">
+          <div class="card card-pastel-lavender welcome-card">
+            <img id="welcomeAnimalImg" src="../assets/animals/panda-studying.svg" alt="Welcome animal" class="welcome-animal">
+            <div>
+              <span id="welcomeStageBadge" class="badge badge-lavender">Seedling • Level 1</span>
+              <h2 id="welcomeHeading">Welcome to SyncFocus!</h2>
+              <p id="welcomeSubtext" class="subtitle">Your animal companion grows as you complete genuine focus sessions and mindful days.</p>
+              <div class="gamification-pills">
+                <span id="starsPill" class="badge badge-yellow">★ 0 Stars</span>
+                <span id="pointsPill" class="badge badge-productive">0 Points</span>
+                <span id="streakPill" class="badge badge-neutral">0-day Streak</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pastel-mint score-card">
+            <div class="card-head">
+              <h3>Today's Productivity Score</h3>
+              <span id="scoreComparisonBadge" class="badge badge-neutral">Today</span>
+            </div>
+            <div class="score-display">
+              <div class="score-circle">
+                <strong id="overviewScoreNum">--</strong>
+                <span>/ 100</span>
+              </div>
+              <div id="scoreBreakdownMini" class="breakdown-mini"></div>
+            </div>
+            <p id="scoreMainSuggestion" class="subtitle" style="margin-top:10px;">Loading score breakdown...</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-3">
+          <!-- Focus Timer Card -->
+          <div class="card card-pastel-blue">
+            <div class="card-head">
+              <h3>Focus Timer</h3>
+              <span id="dashTimerBadge" class="badge badge-neutral">Idle</span>
+            </div>
+            <div id="dashTimerClock" class="big-clock">25:00</div>
+            <div class="preset-row">
+              <button type="button" class="dash-preset active" data-mins="15">15m</button>
+              <button type="button" class="dash-preset" data-mins="25">25m</button>
+              <button type="button" class="dash-preset" data-mins="45">45m</button>
+              <button type="button" class="dash-preset" data-mins="60">60m</button>
+              <input id="dashCustomMins" type="number" min="1" max="240" class="input" placeholder="Min" style="width:66px; padding:6px 8px;">
+            </div>
+            <div class="timer-btn-row">
+              <button id="dashStartBtn" type="button" class="btn btn-primary btn-sm">Start</button>
+              <button id="dashPauseBtn" type="button" class="btn btn-ghost btn-sm hidden">Pause</button>
+              <button id="dashResumeBtn" type="button" class="btn btn-mint btn-sm hidden">Resume</button>
+              <button id="dashStopBtn" type="button" class="btn btn-peach btn-sm hidden">Stop</button>
+              <button id="dashResetBtn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+            </div>
+            <p id="todayFocusGoalText" class="subtitle" style="margin-top:10px; text-align:center;">0 / 90 min daily goal</p>
+          </div>
+
+          <!-- Productive vs Distracting -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Productive vs Distracting</h3>
+              <span id="todayProdPctBadge" class="badge badge-productive">0%</span>
+            </div>
+            <div class="chart-wrap-sm">
+              <canvas id="overviewSplitChart"></canvas>
+            </div>
+            <div id="todayTotalsRow" class="mini-totals-row"></div>
+          </div>
+
+          <!-- Personalized Recommendation Preview -->
+          <div class="card card-pastel-yellow">
+            <div class="card-head">
+              <h3>Adaptive Focus Tip</h3>
+              <img src="../assets/animals/owl-analysing.svg" alt="Owl analysing" style="width:40px;height:36px;border-radius:10px;">
+            </div>
+            <p id="overviewRecSummary" class="subtitle">Analyzing your historical browsing patterns...</p>
+            <div id="overviewRecDetails" class="rec-mini-list"></div>
+            <button id="goToAdaptiveBtn" type="button" class="btn btn-primary btn-sm" style="margin-top:12px;">Open Adaptive Focus</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <!-- Weekly Overview Chart -->
+          <div class="card">
+            <div class="card-head">
+              <h3>7-Day Productivity Overview</h3>
+              <button id="goToWeeklyBtn" type="button" class="btn btn-ghost btn-sm">Full Report</button>
+            </div>
+            <div class="chart-wrap-md">
+              <canvas id="overviewWeeklyChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Today Activity & Recent Achievements -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Today's Activity & Achievements</h3>
+              <span id="todayVisitsCount" class="badge badge-neutral">0 visits</span>
+            </div>
+            <div id="overviewTopSites" class="clean-list" style="margin-bottom:14px;"></div>
+            <h4 style="margin:10px 0 8px; font-size:14px;">Recent Achievements</h4>
+            <div id="overviewAchievements" class="achievement-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ANALYTICS -->
+      <section id="view-analytics" class="view-section hidden">
+        <div class="toolbar card">
+          <div class="toolbar-group">
+            <label for="analyticsRangeSelect" class="subtitle"><strong>Range:</strong></label>
+            <select id="analyticsRangeSelect" class="select" style="width:auto;">
+              <option value="today">Today</option>
+              <option value="7">Last 7 Days</option>
+              <option value="14">Last 14 Days</option>
+              <option value="30">Last 30 Days</option>
+            </select>
+          </div>
+          <span id="analyticsPeriodBadge" class="badge badge-lavender">Today</span>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="card kpi-card">
+            <span class="subtitle">Total Browsing</span>
+            <strong id="anaTotalTime">0m</strong>
+          </div>
+          <div class="card card-pastel-mint kpi-card">
+            <span class="subtitle">Productive Time</span>
+            <strong id="anaProdTime">0m</strong>
+          </div>
+          <div class="card card-pastel-peach kpi-card">
+            <span class="subtitle">Distracting Time</span>
+            <strong id="anaDistTime">0m</strong>
+          </div>
+          <div class="card card-pastel-blue kpi-card">
+            <span class="subtitle">Neutral Time</span>
+            <strong id="anaNeutTime">0m</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <h3>Daily Browsing Distribution</h3>
+            <div class="chart-wrap-md">
+              <canvas id="analyticsDailyChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Hourly Activity & Peak Distractions</h3>
+              <span id="peakDistractionBadge" class="badge badge-peach">No spike yet</span>
+            </div>
+            <div class="chart-wrap-md">
+              <canvas id="analyticsHourlyChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-3">
+          <div class="card">
+            <h3>Most Visited Websites</h3>
+            <div id="mostVisitedList" class="clean-list"></div>
+          </div>
+          <div class="card card-pastel-mint">
+            <h3>Most Productive Websites</h3>
+            <div id="mostProductiveList" class="clean-list"></div>
+          </div>
+          <div class="card card-pastel-peach">
+            <h3>Most Distracting Websites</h3>
+            <div id="mostDistractingList" class="clean-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ADAPTIVE FOCUS -->
+      <section id="view-adaptive" class="view-section hidden">
+        <div class="card card-pastel-lavender adaptive-hero">
+          <img src="../assets/animals/owl-analysing.svg" alt="Owl analysing focus" class="adaptive-animal">
+          <div style="flex:1;">
+            <span id="adaptiveEngineBadge" class="badge badge-lavender">Rule-Based Engine</span>
+            <h2 id="adaptiveHeadline">Personalized Focus Plan</h2>
+            <p id="adaptiveSubhead" class="subtitle">Recommendations generated strictly from your recorded browsing and session history.</p>
+            <div class="adaptive-actions">
+              <button id="startRecommendedBtn" type="button" class="btn btn-primary">Start Recommended Focus</button>
+              <button id="applyBlockingBtn" type="button" class="btn btn-mint">Apply Recommended Blocking</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="card kpi-card">
+            <span class="subtitle">Recommended Focus</span>
+            <strong id="recFocusMins">25 min</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="subtitle">Recommended Break</span>
+            <strong id="recBreakMins">5 min</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="subtitle">Best Start Window</span>
+            <strong id="recStartTime">09:00 AM</strong>
+          </div>
+          <div class="card kpi-card">
+            <span class="subtitle">Sites to Block</span>
+            <strong id="recBlockCount">0 sites</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <h3>Why These Recommendations Were Made</h3>
+            <div id="recExplanationsList" class="clean-list"></div>
+          </div>
+          <div class="card card-pastel-blue">
+            <h3>Customize Recommendation</h3>
+            <form id="customizeRecForm" class="stack-form">
+              <div class="field">
+                <label for="customRecFocus">Focus Duration (minutes)</label>
+                <input id="customRecFocus" type="number" min="5" max="180" class="input" value="25">
+              </div>
+              <div class="field">
+                <label for="customRecBreak">Break Duration (minutes)</label>
+                <input id="customRecBreak" type="number" min="1" max="60" class="input" value="5">
+              </div>
+              <div class="field">
+                <label for="customRecDomains">Websites to Block During Focus (comma-separated)</label>
+                <input id="customRecDomains" type="text" class="input" placeholder="instagram.com, tiktok.com">
+              </div>
+              <button type="submit" class="btn btn-primary">Save Custom Plan & Apply</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: WEEKLY REPORT -->
+      <section id="view-weekly" class="view-section hidden">
+        <div class="toolbar card">
+          <div class="toolbar-group">
+            <button id="prevWeekBtn" type="button" class="btn btn-ghost btn-sm">← Previous Week</button>
+            <span id="weeklyPeriodLabel" class="badge badge-lavender">Last 7 Days</span>
+            <button id="nextWeekBtn" type="button" class="btn btn-ghost btn-sm" disabled>Next Week →</button>
+          </div>
+          <span id="weeklyAvailabilityBadge" class="badge badge-neutral">0 / 7 days recorded</span>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="card card-pastel-lavender kpi-card">
+            <span class="subtitle">Weekly Score</span>
+            <strong id="wkScore">--</strong>
+          </div>
+          <div class="card card-pastel-mint kpi-card">
+            <span class="subtitle">Weekly Focus Time</span>
+            <strong id="wkFocusTime">0m</strong>
+          </div>
+          <div class="card card-pastel-blue kpi-card">
+            <span class="subtitle">Completed Sessions</span>
+            <strong id="wkSessions">0</strong>
+          </div>
+          <div class="card card-pastel-yellow kpi-card">
+            <span class="subtitle">Week-over-Week</span>
+            <strong id="wkComparison">No prior week</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <h3>Weekly Productivity Bars</h3>
+            <div class="chart-wrap-md"><canvas id="weeklyBarsChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Daily Productivity Score Trend</h3>
+            <div class="chart-wrap-md"><canvas id="weeklyScoreTrendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Productive vs Distracting Time</h3>
+            <div class="chart-wrap-md"><canvas id="weeklyProdDistChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Daily Focus Sessions</h3>
+            <div class="chart-wrap-md"><canvas id="weeklySessionsChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid-2">
+          <div class="card card-pastel-mint">
+            <h3>Most & Least Productive Days</h3>
+            <p id="wkBestDay" class="subtitle">Most productive: —</p>
+            <p id="wkWorstDay" class="subtitle">Least productive: —</p>
+          </div>
+          <div class="card">
+            <h3>Behavioural Insights</h3>
+            <div id="wkInsightsList" class="clean-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: BLOCKER & LIMITS -->
+      <section id="view-blocker" class="view-section hidden">
+        <div class="dashboard-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>Website Blocker</h3>
+              <label style="font-size:13px; display:flex; align-items:center; gap:6px;">
+                <input id="dashBlockerToggle" type="checkbox" checked> Enabled
+              </label>
+            </div>
+            <form id="dashAddBlockForm" class="inline-row-form">
+              <input id="dashBlockDomain" type="text" class="input" placeholder="e.g. instagram.com" required>
+              <select id="dashBlockMode" class="select" style="width:auto;">
+                <option value="focus">Block During Focus</option>
+                <option value="always">Always Block</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+            <div id="dashBlockList" class="clean-list"></div>
+          </div>
+
+          <div class="card card-pastel-yellow">
+            <h3>Daily Website Usage Limits</h3>
+            <form id="dashAddLimitForm" class="inline-row-form">
+              <input id="dashLimitDomain" type="text" class="input" placeholder="e.g. youtube.com" required>
+              <input id="dashLimitMinutes" type="number" min="1" max="1440" class="input" value="45" style="width:84px;">
+              <button type="submit" class="btn btn-primary btn-sm">Set Limit</button>
+            </form>
+            <div id="dashLimitsList" class="clean-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ANIMAL WORLD -->
+      <section id="view-animals" class="view-section hidden">
+        <div class="card card-pastel-mint" style="margin-bottom:18px;">
+          <div class="card-head">
+            <div>
+              <h2>Animal Productivity World</h2>
+              <p class="subtitle">All rewards, stars, and badges are earned solely through real productive browsing and completed focus sessions.</p>
+            </div>
+            <div class="gamification-pills">
+              <span id="worldStageBadge" class="badge badge-lavender">Seedling</span>
+              <span id="worldStarsBadge" class="badge badge-yellow">★ 0 Stars</span>
+              <span id="worldPointsBadge" class="badge badge-productive">0 Points</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px;">Your Companion Cast</h3>
+        <div id="animalCastGrid" class="animal-cast-grid"></div>
+
+        <h3 style="margin:22px 0 12px;">Achievements & Badges</h3>
+        <div id="achievementsGrid" class="achievements-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/chart.umd.min.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
