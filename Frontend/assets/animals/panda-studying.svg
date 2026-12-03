@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <rect width="220" height="200" rx="28" fill="#FFF7E8"/>
+  <circle cx="110" cy="96" r="72" fill="#E3F9EE"/>
+  <!-- Desk -->
+  <rect x="28" y="148" width="164" height="14" rx="7" fill="#E6C9A8"/>
+  <!-- Panda Ears -->
+  <circle cx="72" cy="54" r="16" fill="#3D394A"/>
+  <circle cx="148" cy="54" r="16" fill="#3D394A"/>
+  <!-- Panda Body -->
+  <ellipse cx="110" cy="134" rx="40" ry="26" fill="#FFFFFF" stroke="#3D394A" stroke-width="3"/>
+  <!-- Panda Head -->
+  <ellipse cx="110" cy="86" rx="44" ry="38" fill="#FFFFFF" stroke="#3D394A" stroke-width="3"/>
+  <!-- Eye Patches -->
+  <ellipse cx="92" cy="84" rx="11" ry="13" transform="rotate(-14 92 84)" fill="#3D394A"/>
+  <ellipse cx="128" cy="84" rx="11" ry="13" transform="rotate(14 128 84)" fill="#3D394A"/>
+  <!-- Eyes -->
+  <circle cx="93" cy="83" r="4" fill="#FFFFFF"/>
+  <circle cx="127" cy="83" r="4" fill="#FFFFFF"/>
+  <!-- Glasses -->
+  <circle cx="92" cy="84" r="14" stroke="#8C7AE6" stroke-width="2.5"/>
+  <circle cx="128" cy="84" r="14" stroke="#8C7AE6" stroke-width="2.5"/>
+  <line x1="106" y1="84" x2="114" y2="84" stroke="#8C7AE6" stroke-width="2.5"/>
+  <!-- Nose & Cheeks -->
+  <ellipse cx="110" cy="97" rx="5" ry="3.5" fill="#3D394A"/>
+  <path d="M104 103 Q110 108 116 103" stroke="#3D394A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="78" cy="97" r="6" fill="#FFD1DC"/>
+  <circle cx="142" cy="97" r="6" fill="#FFD1DC"/>
+  <!-- Open Notebook & Pencil -->
+  <path d="M62 148 L108 142 L110 154 L64 156 Z" fill="#EFE9FF" stroke="#8C7AE6" stroke-width="2"/>
+  <path d="M158 148 L112 142 L110 154 L156 156 Z" fill="#FFFFFF" stroke="#8C7AE6" stroke-width="2"/>
+  <rect x="148" y="130" width="6" height="22" rx="3" transform="rotate(24 148 130)" fill="#F9B872"/>
+  <!-- Paws -->
+  <ellipse cx="78" cy="144" rx="11" ry="8" fill="#3D394A"/>
+  <ellipse cx="142" cy="144" rx="11" ry="8" fill="#3D394A"/>
+</svg>
