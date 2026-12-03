@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" fill="none">
+  <rect width="220" height="200" rx="28" fill="#E3F9EE"/>
+  <circle cx="110" cy="100" r="70" fill="#FFFDF7"/>
+  <!-- Antlers -->
+  <path d="M84 62 L74 36 M79 48 L66 44" stroke="#8E6C57" stroke-width="4" stroke-linecap="round"/>
+  <path d="M136 62 L146 36 M141 48 L154 44" stroke="#8E6C57" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ears -->
+  <ellipse cx="70" cy="76" rx="14" ry="8" transform="rotate(-24 70 76)" fill="#DFB08A" stroke="#6F5140" stroke-width="2.5"/>
+  <ellipse cx="150" cy="76" rx="14" ry="8" transform="rotate(24 150 76)" fill="#DFB08A" stroke="#6F5140" stroke-width="2.5"/>
+  <!-- Deer Body & Head -->
+  <ellipse cx="105" cy="138" rx="34" ry="26" fill="#DFB08A" stroke="#6F5140" stroke-width="3"/>
+  <ellipse cx="110" cy="90" rx="36" ry="30" fill="#DFB08A" stroke="#6F5140" stroke-width="3"/>
+  <circle cx="96" cy="86" r="4" fill="#42312B"/>
+  <circle cx="124" cy="86" r="4" fill="#42312B"/>
+  <ellipse cx="110" cy="98" rx="6" ry="4" fill="#5C443B"/>
+  <circle cx="82" cy="96" r="5" fill="#FFB8A8"/>
+  <circle cx="138" cy="96" r="5" fill="#FFB8A8"/>
+  <!-- Sprouting Plant -->
+  <rect x="148" y="146" width="32" height="22" rx="6" fill="#F4936B"/>
+  <path d="M164 146 L164 124" stroke="#4CA986" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="154" cy="126" rx="10" ry="6" transform="rotate(-25 154 126)" fill="#7CCFB3"/>
+  <ellipse cx="174" cy="126" rx="10" ry="6" transform="rotate(25 174 126)" fill="#7CCFB3"/>
+</svg>
